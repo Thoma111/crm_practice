@@ -1,0 +1,230 @@
+.ad-card {
+    position: relative;
+    height: 330px;
+    border: 3px solid #000000;
+    border-radius: 10px;
+    padding: 30px 25px;
+    margin: 10px;
+    background: linear-gradient(to right, #ffffff 0%, #ffffff 30%, transparent 70%);
+    transition: transform 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ad-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #ffffff 0%, rgba(255,255,255,0.9) 40%, rgba(255, 255, 255, 0.6) 60%, rgba(255, 255, 255, 0.3) 80%, transparent 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ad-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 30%;
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(to right, 
+        rgba(255, 255, 255, 0.812),
+        transparent);
+    backdrop-filter: blur(2px); /* фотография слегка размыта */
+    z-index: 2;
+}
+
+.ad-card:hover {
+    transform: translate(-5px);
+}
+
+.zag {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 30px;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.add-new {
+    border-radius: 20px;
+    font-size: 20px;
+    background-color: #007bff;
+    color: aliceblue;
+    padding: 6px 20px;
+    border: none;
+    margin-left: 10px;
+}
+
+.add-new:hover {
+    background-color: #0b53a0;
+}
+
+.ad-content {
+    position: relative;
+    z-index: 3;
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.ad-images {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    bottom: -10px;
+    left: 30%;
+
+    z-index: 1;
+    overflow: hidden;
+}
+
+.ad-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ОБРЕЗКА ПО РАЗМЕРУ КОНТ */
+    object-position: left center;
+}   
+
+.ads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(355px, 1fr)); 
+    gap: 20px;
+    padding: 30px;
+}
+
+h3 {
+    color: rgb(44, 49, 187);
+    margin-top: 0%;
+    font-size: 26px;
+}
+
+.card-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px;
+}
+
+.ad-price {
+    font-size: 15px;
+    font-weight: bold; /* ЖИР */
+    color: rgba(39, 37, 38, 1);
+    margin-bottom: 5px;
+}
+
+.ad-met {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: rgb(57, 57, 57);
+}
+
+.ad-description {
+    color: gray;
+    margin-bottom: 20px; /* СНИЗУ */
+    overflow: hidden; /*sdfghjk*/
+    flex: 1;    /* ВСЕ СВОБОДНОЕ ПРОСТ */
+}
+
+.add-action {
+    display: flex;
+    justify-content: space-between; /* КНОПКИ ПО КРАЯМ */
+    gap: 10px;  /* РАССТОЯНИЕ М-ДУ КНОПКАМИ */
+}
+
+.edit {
+    background-color: #007bff;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    flex: 1;
+    padding: 6px;
+    cursor: pointer;
+}
+
+.delete {
+    background-color: rgb(230, 229, 229);
+    border-radius: 8px;
+    border: 1px solid rgb(125, 1, 1);
+    color: rgb(125, 1, 1);
+    padding: 6px;
+    flex: 1;
+    cursor: pointer;
+}
+
+/* Для фильтров */
+.filters-container {
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.filter-row {
+    display: flex;         
+    align-items: end;   /*ВЫРАВНИВАЕМ ПО НИЗУ*/
+    justify-content: center; 
+    gap: 15px;               
+    flex-wrap: wrap;    /*ПЕРЕНОС НА НОВУЮ СТРОКУ ПРИ НУЖНОСТИ*/
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.filter-btn {
+    background: #007bff;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: #0056b3;
+}
+
+.clear-btn {
+    background: #6c757d;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.clear-btn:hover {
+    background: #545b62;
+}

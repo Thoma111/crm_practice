@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM_application</title>
+    <link rel="icon" href="{{ url_for('static', filename='icon.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='crm.css') }}">
+</head>
+<body>
+    <div class="zag">
+
+        <h1>Список объявлений</h1>
+        
+        <div class="add-btn">
+            <a href="{{ url_for('show_add') }}" class="add-new">+</a>
+        </div>
+    </div>
+
+    <div class="filters-container">
+        <form method="GET" action="{{ url_for('ads_list') }}" class="filters-form">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Город:</label>
+                    <select name="city">
+                        <option value="">Все города</option>
+                        {% for city in cities %}
+                        <option value="{{ city }}" {% if request.args.get('city') == city %}selected{% endif %}> <!--получение значения из URL и сравнение с текущим в цикле-->
+                        {{ city }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Тип:</label>
+                    <select name="type">
+                        <option value="">Все типы</option>
+                        {% for type in types %}
+                        <option value="{{ type }}" {% if request.args.get('type') == type %}selected{% endif %}>
+                        {{ type }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Цена от:</label>
+                    <input type="number" name="minPrice" value="{{ request.args.get('minPrice', '') }}" placeholder="0">
+                </div>
+                <div class="filter-group">
+                    <label>до:</label>
+                    <input type="number" name="maxPrice" value="{{ request.args.get('maxPrice', '') }}" placeholder="99999999">
+                </div>
+
+                <div class="filter-action">
+                    <button type="submit" class="filter-btn">Применить фильтр</button>
+                    <a href="{{ url_for('ads_list') }}" class="clear-btn">Сбросить</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Карточки объявлений -->
+    <div class="ads-grid">
+        {% for ad in ads %}
+        <div class="ad-card">
+            <div class="ad-content">
+                <div class="ad-met">
+                    {{ ad.type }}  [{{ ad.city }}]
+                </div>
+
+                <h3>{{ ad.title }}</h3>
+
+                <p class="ad-description">{{ ad.description }}</p>
+
+                <div class="card-footer">
+                    <div class="ad-price">
+                        {{ ad.price }}₽
+                    </div>
+
+                    <div class="ad-met">
+                        {{ ad.date }} <br>
+                        {{ ad.status }}
+                    </div>
+
+                    <div class="add-action">
+                        <form action="{{ url_for('edit_ad', ad_id=ad.id) }}" method="GET" style="display: inline;">
+                            <button class="edit" type="submit">Редактировать</button>
+                        </form>
+
+                        <form action="{{ url_for('delete_ad', ad_id=ad.id) }}" method="POST" onsubmit="return confirm('Удалить это объявление?')" style="display: inline;">
+                            <button class="delete" type="submit">Удалить</button> <!--Получаем айди объявления-->
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ad-images">
+                {% if ad.photo_path %}
+                    <img src="{{ url_for('static', filename='uploads/' + ad.photo_path) }}" alt="{{ ad.title }}">
+                {% else %}
+                    <img src="{{ url_for('static', filename='prim2.png') }}" alt="bgvfd">
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    
+</body>
+</html>

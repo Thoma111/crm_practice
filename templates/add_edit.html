@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование объявления</title>
+    <link rel="icon" href="{{ url_for('static', filename='icon.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='edit_add.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Редактирование</h1>
+
+        <form method="POST" action="{{ url_for('update_ad', ad_id=ad.id) }}" enctype="multipart/form-data" class="ad-form">
+
+            <div class="form-group">
+                <label for="title">Название:</label>
+                <input type="text" name="title" id="title" value="{{ ad.title }}">
+            </div>
+
+            <div class="form-group">
+                <label for="type">Тип:</label>
+                <input type="text" name="type" id="type" value="{{ ad.type }}">
+            </div>
+
+            <div class="form-group">
+                <label for="city">Город:</label>
+                <input type="text" name="city" id="city" value="{{ ad.city }}">
+            </div>
+
+            <div class="form-group">
+                <label for="price">Цена:</label>
+                <input type="text" name="price" id="price" value="{{ ad.price }}">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Описание:</label>
+                <textarea name="description" id="description">{{ ad.description }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Статус:</label>
+                <input type="text" name="status" id="status" value="{{ ad.status }}">
+            </div>
+
+            <div class="form-group">
+                <label for="photo_path">Изображение:</label>
+                <input type="file" name="photo_path" id="photo_path" accept="image/*">
+            </div>
+
+            {% if ad.photo_path %}
+                <small>Текущее изображение: {{ ad.photo_path }}</small>
+            {% endif %}
+
+            <div class="form-button">
+                <button type="submit" class="edit">Сохранить изменения</button>
+                <a href="{{ url_for('index') }}" class="cancel">Отмена</a>
+            </div>
+        </form>
+    </div>
+    
+</body>
+</html>
